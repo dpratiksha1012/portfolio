@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile } from "../data";
 
 const links = [
@@ -13,18 +13,46 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
+
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector(l.href))
+      .filter((el): el is Element => !!el);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -50% 0px" }
+    );
+
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-black/80">
+    <header className="sticky top-0 z-50 border-b border-zinc-200/70 bg-white/70 backdrop-blur-lg dark:border-zinc-800/70 dark:bg-black/70">
       <nav className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
         <a href="#top" className="font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
           {profile.name}
         </a>
 
-        <ul className="hidden gap-8 text-sm font-medium text-zinc-600 dark:text-zinc-400 sm:flex">
+        <ul className="hidden gap-1 text-sm font-medium text-zinc-600 dark:text-zinc-400 sm:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-50" href={link.href}>
+              <a
+                className={`relative rounded-full px-3 py-1.5 transition-colors hover:text-zinc-950 dark:hover:text-zinc-50 ${
+                  active === link.href
+                    ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
+                    : ""
+                }`}
+                href={link.href}
+              >
                 {link.label}
               </a>
             </li>

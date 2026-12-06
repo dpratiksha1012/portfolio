@@ -1,27 +1,34 @@
 export const profile = {
   name: "Your Name",
+  initials: "YN",
   role: "Software Engineer",
   tagline: "I build clean, reliable software and enjoy turning ideas into working products.",
   location: "City, Country",
   email: "you@example.com",
   resumeUrl: "#",
+  available: true,
   socials: [
-    { label: "GitHub", href: "https://github.com/yourusername" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/yourusername" },
-    { label: "Twitter", href: "https://twitter.com/yourusername" },
+    { label: "GitHub", href: "https://github.com/yourusername", icon: "github" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/yourusername", icon: "linkedin" },
+    { label: "Twitter", href: "https://twitter.com/yourusername", icon: "twitter" },
   ],
 };
 
 export const about = {
   summary:
     "Placeholder bio — replace with 3-4 sentences about your background, what you work on, and what you care about. Mention your years of experience, your specialty, and what kind of problems you like solving.",
+  highlights: [
+    { label: "Years of experience", value: "3+" },
+    { label: "Projects shipped", value: "10+" },
+    { label: "Technologies", value: "15+" },
+  ],
 };
 
-export const skills: { category: string; items: string[] }[] = [
-  { category: "Languages", items: ["TypeScript", "Python", "Java"] },
-  { category: "Frameworks", items: ["React", "Next.js", "Node.js"] },
-  { category: "Cloud & Tools", items: ["AWS", "Docker", "Git"] },
-  { category: "Other", items: ["SQL", "REST APIs", "CI/CD"] },
+export const skills: { category: string; items: string[]; color: string }[] = [
+  { category: "Languages", items: ["TypeScript", "Python", "Java"], color: "violet" },
+  { category: "Frameworks", items: ["React", "Next.js", "Node.js"], color: "blue" },
+  { category: "Cloud & Tools", items: ["AWS", "Docker", "Git"], color: "emerald" },
+  { category: "Other", items: ["SQL", "REST APIs", "CI/CD"], color: "amber" },
 ];
 
 export type Project = {
@@ -30,6 +37,7 @@ export type Project = {
   tags: string[];
   href?: string;
   repo?: string;
+  gradient: string;
 };
 
 export const projects: Project[] = [
@@ -40,6 +48,7 @@ export const projects: Project[] = [
     tags: ["React", "Node.js", "PostgreSQL"],
     href: "#",
     repo: "#",
+    gradient: "from-violet-500 to-blue-500",
   },
   {
     title: "Project Two",
@@ -48,6 +57,7 @@ export const projects: Project[] = [
     tags: ["Python", "AWS", "Docker"],
     href: "#",
     repo: "#",
+    gradient: "from-emerald-500 to-teal-500",
   },
   {
     title: "Project Three",
@@ -56,6 +66,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "Next.js"],
     href: "#",
     repo: "#",
+    gradient: "from-amber-500 to-rose-500",
   },
 ];
 
