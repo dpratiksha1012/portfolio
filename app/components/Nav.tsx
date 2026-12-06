@@ -2,18 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "../data";
+import { GithubIcon, LinkedinIcon } from "./icons";
 
 const links = [
+  { href: "#top", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#learning", label: "Learning Lab" },
+  { href: "#blogs", label: "Blogs" },
   { href: "#contact", label: "Contact" },
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const [active, setActive] = useState<string>("#top");
 
   useEffect(() => {
     const sections = links
@@ -23,12 +26,10 @@ export default function Nav() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(`#${entry.target.id}`);
-          }
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
         });
       },
-      { rootMargin: "-40% 0px -50% 0px" }
+      { rootMargin: "-35% 0px -55% 0px" }
     );
 
     sections.forEach((el) => observer.observe(el));
@@ -36,22 +37,25 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/70 bg-white/70 backdrop-blur-lg dark:border-zinc-800/70 dark:bg-black/70">
-      <nav className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          {profile.name}
+    <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[var(--color-ink)]/80 backdrop-blur-lg">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <a href="#top" className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-sky-500 text-sm font-bold text-white">
+            {profile.initials}
+          </span>
+          <span className="font-semibold tracking-tight text-white">{profile.name}</span>
         </a>
 
-        <ul className="hidden gap-1 text-sm font-medium text-zinc-600 dark:text-zinc-400 sm:flex">
+        <ul className="hidden gap-1 text-sm font-medium text-zinc-400 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <a
-                className={`relative rounded-full px-3 py-1.5 transition-colors hover:text-zinc-950 dark:hover:text-zinc-50 ${
+                href={link.href}
+                className={`rounded-full px-3 py-1.5 transition-colors hover:text-white ${
                   active === link.href
-                    ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
+                    ? "bg-gradient-to-r from-violet-600 to-sky-500 text-white shadow-md shadow-violet-900/40"
                     : ""
                 }`}
-                href={link.href}
               >
                 {link.label}
               </a>
@@ -59,8 +63,25 @@ export default function Nav() {
           ))}
         </ul>
 
+        <div className="hidden items-center gap-1 sm:flex">
+          <a
+            href={profile.socials.github}
+            aria-label="GitHub"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <GithubIcon className="h-4.5 w-4.5" />
+          </a>
+          <a
+            href={profile.socials.linkedin}
+            aria-label="LinkedIn"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <LinkedinIcon className="h-4.5 w-4.5" />
+          </a>
+        </div>
+
         <button
-          className="flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300 sm:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-line)] text-zinc-300 lg:hidden"
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
         >
@@ -75,14 +96,10 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <ul className="flex flex-col gap-1 border-t border-zinc-200 px-6 py-3 text-sm font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400 sm:hidden">
+        <ul className="flex flex-col gap-1 border-t border-[var(--color-line)] px-6 py-3 text-sm font-medium text-zinc-400 lg:hidden">
           {links.map((link) => (
             <li key={link.href}>
-              <a
-                className="block py-2 transition-colors hover:text-zinc-950 dark:hover:text-zinc-50"
-                href={link.href}
-                onClick={() => setOpen(false)}
-              >
+              <a className="block py-2 hover:text-white" href={link.href} onClick={() => setOpen(false)}>
                 {link.label}
               </a>
             </li>

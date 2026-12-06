@@ -14,18 +14,4 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M13.9 10.64 21.9 1.5h-1.9l-6.94 7.93L7.5 1.5H1l8.4 11.98L1 22.5h1.9l7.33-8.37 5.85 8.37h6.5l-8.65-11.86Zm-2.6 2.97-.85-1.2L3.77 2.9h2.92l5.46 7.65.85 1.2 7.1 9.95h-2.92l-5.79-8.1Z" />
-    </svg>
-  );
-}
-
-export const socialIcons: Record<string, (props: React.SVGProps<SVGSVGElement>) => React.JSX.Element> = {
-  github: GithubIcon,
-  linkedin: LinkedinIcon,
-  twitter: TwitterIcon,
-};
-
-export { GithubIcon };
+export { GithubIcon, LinkedinIcon };
